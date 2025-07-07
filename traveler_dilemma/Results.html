@@ -1,0 +1,30 @@
+{% extends "global/Page.html" %}
+{% block content %}
+
+<h3>ゲーム結果</h3>
+
+<table class="table">
+    <tr>
+        <td>あなたの請求額</td>
+        <td>{{ my_claim }}</td>
+    </tr>
+    <tr>
+        <td>相手の請求額</td>
+        <td>{{ other_player_claim }}</td>
+    </tr>
+    <tr>
+        <td>調整額（ボーナス/罰則）</td>
+        <td>{{ adjustment }}</td>
+    </tr>
+    <tr>
+        <td>最終的な報酬</td>
+        <td>{{ payoff }}</td>
+    </tr>
+    <tr>
+        <td>採用された（低い）請求額</td>
+        <td>{{ lower_claim }}</td>
+    </tr>
+</table>
+
+{% next_button %}
+{% endblock %}

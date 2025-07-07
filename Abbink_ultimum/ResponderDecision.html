@@ -1,0 +1,16 @@
+{{ block title }}
+    応答者：受け入れ／拒否の選択
+{{ endblock }}
+{{ block content }}
+<p>
+    あなたは<strong>応答者</strong>です。<br>
+    提案者からの配分案は <strong>{{ offer_amount }}</strong> ポイントです。
+</p>
+<p>
+    {{ info_text|safe }}
+</p>
+    {{ formfields }}
+    {{ next_button }}
+
+{{ endblock }}
+

@@ -1,0 +1,18 @@
+{{ block title }}
+    説明＆貢献額の決定
+{{ endblock }}
+
+{{ block content }}
+<p>
+    これは
+    ｛｛C.PLAYERS_PER_GROUP｝｝人のプレイヤーによる公共財ゲームです.     <br>
+    初期保有額は｛｛C.ENDOWMENT}}であり.係数は｛｛C.MULTIPLIER｝｝です.   <br>
+    ｛｛C.PLAYERS_PER_GROUP｝｝人の貢献の合計を｛｛C.MULTIPLIER｝｝倍したポイントを
+    ｛｛C.PLAYERS_PER_GROUP｝｝で割ったものが各プレイヤーに返されます.
+</p>
+
+    {{ formfields }}
+    {{ next_button }}
+
+{{ endblock }}
+cd

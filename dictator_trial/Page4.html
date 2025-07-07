@@ -1,0 +1,12 @@
+{% extends "global/Page.html" %}
+{% block title %}応答者の選択 (ラウンド {{ subsession.round_number }} / 3){% endblock %}
+
+{% block content %}
+    <h2>{{ player.name }} さん、あなたは応答者です</h2>
+    <p>プレイヤー1は {{ group.proposal }} ポイントをあなたに提案しました。</p>
+    <p>受け入れる場合、提案通りのポイントを受け取ります。</p>
+    <p>拒否すると、両者とも0ポイントになります。</p>
+    {{ formfield 'accepted_or_not' }}
+    <p>決定後、次へ進んでください。</p>
+    {{ next_button }}
+{% endblock %}

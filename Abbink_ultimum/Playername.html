@@ -1,0 +1,13 @@
+{{ block title }}
+    名前の入力
+{{ endblock }}
+
+{{ block content }}
+<p>はじめに、あなたの名前を入力してください。<br>
+    ※B班がデータを把握するためです。ゲームの相手には公開されません。
+</p>
+{{ formfield 'player_name' }}
+{{ next_button }}
+{{ endblock }}
+
+

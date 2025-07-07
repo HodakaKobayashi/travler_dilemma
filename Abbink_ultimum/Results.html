@@ -1,0 +1,49 @@
+{{ block title }}
+    {{ subsession.round_number }}ラウンドの結果
+{{ endblock }}
+
+{{ block content }}
+
+{% if is_proposer %}
+    <ul>
+        <li>あなたの提案額：{{ group.offer }}ポイント</li>
+        <li>応答者の選択：
+            {% if group.decision == 'accept' %}
+                受け入れ
+            {% elif group.decision == 'reject' %}
+                拒否
+            {% else %}
+                （未決定）
+            {% endif %}
+        </li>
+    </ul>
+{% else %}
+    <ul>
+        <li>提案者の提案額：{{ group.offer }}ポイント</li>
+        <li>あなたの選択：
+            {% if group.decision == 'accept' %}
+                受け入れ
+            {% elif group.decision == 'reject' %}
+                拒否
+            {% else %}
+                （未決定）
+            {% endif %}
+        </li>
+        {% for p in group.get_players %}
+            {% if p.id_in_group == 1 %}
+                <li>提案者の獲得点：{{ p.payoff }}</li>
+            {% endif %}
+        {% endfor %}
+        <li>あなたの獲得点：{{ player.payoff }}</li>
+    </ul>
+{% endif %}
+
+{% if subsession.round_number < Constants.num_rounds %}
+    <p>次は{{ next_round }}ラウンド目です。</p>
+{% else %}
+    <p>これで全ラウンド終了です。最終結果を表示します。</p>
+{% endif %}
+
+{{ next_button }}
+{{ endblock }}
+

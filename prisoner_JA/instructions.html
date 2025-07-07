@@ -1,0 +1,40 @@
+<div class="card bg-light m-3">
+    <div class="card-body">
+
+    <h3>
+        はじめに
+    </h3>
+
+    <p>
+        この実験では, あなたは無作為に、そして 匿名に他者とペアを組むことになる。
+        あなた達は同時にそして秘匿に協調するか裏切るかを選択する。
+        あなたの得点は以下のような選択によって決まる:
+    </p>
+    <p><i>それぞれのセルの左にはあなたの利得が、右には相手の利得が反映されている。
+        .</i></p>
+
+    <table class='table table-bordered text-center'
+           style='width: auto; margin: auto'>
+        <tr>
+            <th colspan=2 rowspan=2></th>
+            <th colspan=2>相手</th>
+        </tr>
+        <tr>
+            <th>協調する</th>
+            <th>裏切る</th>
+        </tr>
+        <tr>
+            <th rowspan=2><span style="transform: rotate(-90deg);">You</span></th>
+            <th>協調する</th>
+            <td>{{ C.PAYOFF_B }}, {{ C.PAYOFF_B }}</td>
+            <td>0, {{ C.PAYOFF_A }}</td>
+        </tr>
+        <tr>
+            <th>裏切る</th>
+            <td>{{ C.PAYOFF_A }}, 0</td>
+            <td>{{ C.PAYOFF_C }}, {{ C.PAYOFF_C }}</td>
+        </tr>
+    </table>
+
+</div>
+</div>

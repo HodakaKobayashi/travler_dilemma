@@ -1,0 +1,10 @@
+{% extends "global/Page.html" %}
+{% block title %}提案者の決定 (ラウンド {{ subsession.round_number }} / 3){% endblock %}
+
+{% block content %}
+    <h2>{{ player.name }} さん、あなたは提案者です</h2>
+    <p>プレイヤー2にいくら渡しますか？</p>
+    {{ formfield 'proposal' }}
+    <p>選択後、次へ進んでください。</p>
+    {{ next_button }}
+{% endblock %}

@@ -1,0 +1,17 @@
+{{ block title }}
+    結果の確認
+{{ endblock }}
+
+{{ block content }}
+<p>
+    あなたは初期保有額として<B>｛｛C.ENDOWMENT}}</B>を持っていました.<br>
+    その中から<B>{{ players.contribution}}</B>を貢献しました.<br>
+    あなたのグループでは全員で<B>{{ group.total_contribution}}</B>を貢献していました.<br>
+    この<B>{{ group.total_contribution}}</B>を{{C.MULTIPLIER}}倍したものを
+    ｛｛C.PLAYERS_PER_GROUP}}で割ったポイントが各自に返されます.<br>
+    その結果.一人当たり<B>{{group.indivisual＿share}}</B>が返されました.
+</p>
+    {{ next_button }}
+{{ endblock }}
+
+
