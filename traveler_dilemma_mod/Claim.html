@@ -1,0 +1,42 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Round {{ player.round_number }}
+{% endblock %}
+
+{% block content %}
+
+<h2>Traveler's Dilemma - Round {{ player.round_number }}</h2>
+
+<p>
+  申告額を<b>{{ L }}</b> から <b>{{ H }}</b>の間で選んでください.
+</p>
+
+<p>
+ <b>注意：</b><br>
+　もし2人のプレイヤーが同じ金額を選んだ場合、2人ともその金額を受け取ります。<br>
+　もし異なる金額を選んだ場合は、<b>より低い金額</b>が両者の支払いの基準となります。
+</p>
+
+<ul>
+  <li>より低い金額を選んだプレイヤーは、追加で <b>+{{ R }}</b> を得ます。</li>
+<li>より高い金額を選んだプレイヤーは、<b>{{ R }}</b> を失います。</li>
+</ul>
+
+<hr>
+
+<div class="form-group">
+  {{ formfield 'claim' }}
+</div>
+
+{{ next_button }}
+
+<hr>
+
+<p class="text-muted">
+  Round {{ player.round_number }} of {{ player.session.config.rounds }}
+  (You will play with the <b>same partner</b> throughout.)
+</p>
+
+{% endblock %}

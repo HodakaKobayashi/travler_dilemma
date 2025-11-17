@@ -13,6 +13,27 @@ SESSION_CONFIGS = [
         num_demo_participants=3,
         app_sequence = ['publicgoods_trial']
     ),
+dict(
+    name='traveler_lowR',
+    display_name="Traveler's Dilemma (Low R)",
+    app_sequence=['traveler_dilemma_mod'],
+    num_demo_participants=2,
+    R=10,      # ← cu() を削除
+    L=80,
+    H=200,
+    rounds=6,
+),
+
+dict(
+    name='traveler_highR',
+    display_name="Traveler's Dilemma (High R)",
+    app_sequence=['traveler_dilemma_mod'],
+    num_demo_participants=2,
+    R=80,      # ← ここも整数だけでOK
+    L=80,
+    H=200,
+    rounds=6,
+),
     dict(
         name='DG',
         display_name="はじめての独裁者ゲーム",

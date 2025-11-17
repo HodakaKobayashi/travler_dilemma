@@ -1,0 +1,46 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Results – Round {{ player.round_number }}
+{% endblock %}
+
+{% block content %}
+
+<h2>Round {{ player.round_number }} – Results</h2>
+
+<p>
+  このラウンドでのより基準申告額は<b>{{ lower_claim }}</b>でした.
+  調整額は<b>{{ R }}</b>です.
+</p>
+
+<table class="table table-bordered mt-3">
+  <thead class="thead-light">
+    <tr>
+      <th> </th>
+      <th>あなたの申告額</th>
+      <th>相手の申告額</th>
+      <th>基準申告額</th>
+      <th>調整額</th>
+      <th>あなたの利得 (このラウンド)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Outcome</td>
+      <td>{{ my_claim }}</td>
+      <td>{{ other_player_claim }}</td>
+      <td>{{ lower_claim }}</td>
+      <td>{{ adjustment }}</td>
+      <td><b>{{ payoff }}</b></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="mt-2 text-muted">
+  現時点での合計利得: <b>{{ participant.payoff }}</b>
+</p>
+
+{{ next_button }}
+
+{% endblock %}

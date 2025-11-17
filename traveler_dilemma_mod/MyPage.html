@@ -1,0 +1,40 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+Information Page
+{% endblock %}
+
+{% block content %}
+
+<h2>Traveler's Dilemma – Additional Information</h2>
+
+<p>
+  This page can be used as an extra screen within your experiment.
+  For example, you might use it to show instructions, ask comprehension questions,
+  or show a summary before moving to the next section.
+</p>
+
+<hr>
+
+<p>
+  You can freely edit the text here in
+  <code>traveler_dilemma_mod/templates/traveler_dilemma_mod/MyPage.html</code>.
+</p>
+
+<p>
+  To include this page in your experiment, just add the following line to
+  <code>page_sequence</code> in your <b>__init__.py</b>:
+</p>
+
+<pre><code>page_sequence = [Introduction, Claim, ResultsWaitPage, Results, MyPage]</code></pre>
+
+<hr>
+
+<p>
+  When ready, click “Next” to continue.
+</p>
+
+{{ next_button }}
+
+{% endblock %}
